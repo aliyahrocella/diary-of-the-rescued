@@ -8,19 +8,20 @@ function App() {
   const [activeStory, setActiveStory] = useState<Story | null>(null)
   const [nodeId, setNodeId] = useState('')
   const [history, setHistory] = useState<string[]>([])
-  const [transitioning, setTransitioning] = useState(false)
+  const [transitionClass, setTransitionClass] = useState('')
   const busy = useRef(false)
   const node = useMemo(() => activeStory?.nodes[nodeId], [activeStory, nodeId])
 
   function navigate(nextPage: Page, update?: () => void) {
     if (busy.current) return
     busy.current = true
-    setTransitioning(true)
+    const scope = nextPage === page ? 'card' : 'screen'
+    setTransitionClass(`${scope}-out`)
     window.setTimeout(() => {
       update?.()
       setPage(nextPage)
       document.querySelector('.screen-transition')?.scrollTo({ top: 0, left: 0 })
-      setTransitioning(false)
+      setTransitionClass(`${scope}-in`)
       busy.current = false
     }, 160)
   }
@@ -65,10 +66,11 @@ function App() {
     })
   }
 
-  const transitionClass = transitioning ? 'screen-out' : 'screen-in'
-  return <div className={`screen-transition ${transitionClass}`}>
+  const screenAnimation = transitionClass.startsWith('screen-') ? transitionClass : ''
+  const cardAnimation = transitionClass.startsWith('card-') ? transitionClass : ''
+  return <div className={`screen-transition ${screenAnimation}`}>
     {page === 'story' && activeStory && node
-      ? <StoryView story={activeStory} node={node} historyLength={history.length} onChoose={choose} onBack={goBack} onRestart={() => begin(activeStory)} onShelf={goShelf} onCover={goCover} />
+      ? <StoryView story={activeStory} node={node} historyLength={history.length} cardAnimation={cardAnimation} onChoose={choose} onBack={goBack} onRestart={() => begin(activeStory)} onShelf={goShelf} onCover={goCover} />
       : <Home onBegin={begin} onGoCover={goCover} />}
   </div>
 }
@@ -106,10 +108,11 @@ function Home({ onBegin, onGoCover }: {
   </main>
 }
 
-function StoryView({ story, node, historyLength, onChoose, onBack, onRestart, onShelf, onCover }: {
+function StoryView({ story, node, historyLength, cardAnimation, onChoose, onBack, onRestart, onShelf, onCover }: {
   story: Story
   node: Story['nodes'][string]
   historyLength: number
+  cardAnimation: string
   onChoose: (next: string) => void
   onBack: () => void
   onRestart: () => void
@@ -130,7 +133,7 @@ function StoryView({ story, node, historyLength, onChoose, onBack, onRestart, on
         <div className="progress-wrap"><div className="progress-label"><span>YOUR LITTLE JOURNEY</span><span>{String(pathProgress).padStart(2, '0')} / 05</span></div><div className="progress-track"><span style={{ width: `${fillPercent}%` }} /></div><div className="progress-paws">{[1, 2, 3, 4, 5].map((step) => <span className={`${step <= pathProgress ? 'complete' : ''} ${step === pathProgress ? 'current' : ''}`} key={step}>{step === 5 ? '♡' : '✿'}</span>)}</div></div>
         <div className="aside-quote">“A little patience<br />can change everything.”</div>
       </aside>
-      <section className="entry-panel" aria-live="polite">
+      <section className={`entry-panel ${cardAnimation}`} aria-live="polite">
         <div className="entry-topline"><span className="entry-number">{node.entry}</span><span className="entry-sprig">✳</span></div>
         <h1>{node.title}</h1>
         <div className="entry-divider"><span>♡</span></div>

@@ -358,6 +358,10 @@ body { min-height: 0; }
 .screen-out { animation: screenFadeOut .16s ease both; }
 @keyframes screenFadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes screenFadeOut { from { opacity: 1; } to { opacity: 0; } }
+.entry-panel.card-out { animation: diaryCardFadeOut .16s ease both; }
+.entry-panel.card-in { animation: diaryCardFadeIn .26s ease both; }
+@keyframes diaryCardFadeOut { to { opacity: 0; transform: translateY(7px) scale(.99); } }
+@keyframes diaryCardFadeIn { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .brand-link { border: 0; background: transparent; padding: 0; cursor: pointer; text-decoration: none; }
 .brand-link .brand { pointer-events: none; }
 
@@ -446,7 +450,7 @@ body { min-height: 0; }
   .reader-footer { font-size: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen-in, .screen-out { animation: none; }
+  .screen-in, .screen-out, .entry-panel.card-in, .entry-panel.card-out { animation: none; }
 }
 .cover-shell { padding-inline: clamp(28px, 6vw, 88px); }
 .cover-shell .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 5%; }
