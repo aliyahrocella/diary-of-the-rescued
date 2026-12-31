@@ -1,5 +1,5 @@
-﻿import alleyCatImage from '../assets/alley-cat.jpg'
-import noOnesCatImage from '../assets/noones-cat.jpg'
+import alleyCatImage from '../assets/mimi-cat-cutout.webp'
+import noOnesCatImage from '../assets/chippy-cat-cutout.webp'
 
 export type Choice = { label: string; next: string; note?: string }
 export type StoryNode = {
@@ -29,7 +29,7 @@ export type Story = {
 export const stories: Story[] = [
   {
     id: 'alley', title: 'The Alley Cat', subtitle: 'A cautious heart, learning the shape of home.', traits: ['Cautious', 'Observant'], catName: 'Mimi',
-    image: alleyCatImage, alt: 'A ginger and white cat resting on a woven mat by a warm home doorway.', color: 'peach', start: 'open-1',
+    image: alleyCatImage, alt: 'A cautious cartoon ginger-and-white cat with a plum collar, sitting upright.', color: 'peach', start: 'open-1',
     nodes: {
       'open-1': { id: 'open-1', entry: 'Entry 01 · Before the door', title: 'I knew every quiet corner', next: 'open-2', text: 'The alley had its own map: the cool patch beneath a parked tricycle, the dry ledge when rain came, the kind neighbor who left a little food by the gate. I knew where to go. I knew when to disappear.' },
       'open-2': { id: 'open-2', entry: 'Entry 02 · A new room', title: 'Then someone waited', next: 'first', text: 'A pair of hands carried me somewhere unfamiliar. I found the corner first. From there, I watched the room breathe: a door, a bowl, a person who moved slowly and did not ask me to be brave.' },
@@ -52,7 +52,7 @@ export const stories: Story[] = [
   },
   {
     id: 'noones', title: 'No One’s Cat', subtitle: 'Known by the whole street, waiting for one hello.', traits: ['Streetwise', 'Independent'], catName: 'Chippy',
-    image: noOnesCatImage, alt: 'A fluffy gray and white cat sitting inside an open carrier at a sunny adoption event.', color: 'lavender', start: 'open-1',
+    image: noOnesCatImage, alt: 'A curious cartoon gray-and-white cat with a lavender collar, sitting upright.', color: 'lavender', start: 'open-1',
     nodes: {
       'open-1': { id: 'open-1', entry: 'Entry 01 · The neighborhood', title: 'A little bit everyone’s', next: 'open-2', text: 'The bakery lady knew I liked the shady step. The family by the corner left water out. Someone else called me “boss” when I crossed the road. I belonged a little to everyone, and completely to no one.' },
       'open-2': { id: 'open-2', entry: 'Entry 02 · The drive', title: 'A day full of new sounds', next: 'first', text: 'A rescue volunteer brought me to an adoption day. The room is bright. People pass by in little waves. My carrier is open, and I can watch them from somewhere safe.' },

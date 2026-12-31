@@ -1,4 +1,4 @@
-﻿import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { stories, type Story } from './data/stories'
 
 type Page = 'cover' | 'shelf' | 'story'
@@ -98,9 +98,8 @@ function Home({ page, onBegin, onGoCover, onGoShelf }: {
         <span className="hero-doodle doodle-star">✳</span>
       </div>
       <div className="hero-art-wrap">
-        <div className="hero-art" role="img" aria-label="A ginger cat at the doorway of a cozy home, with a leafy garden beyond." />
+        <div className="hero-character-stage" role="group" aria-label="Mimi and Chippy, the two cats whose diaries you can read"><img className="hero-cat hero-cat-mimi" src={stories[0].image} alt="" /><img className="hero-cat hero-cat-chippy" src={stories[1].image} alt="" /></div>
         <div className="art-caption"><span className="caption-heart">♡</span><span>a safe place can start<br />with one small kindness</span></div>
-        <div className="sun-stamp">made<br />with<br />♡</div>
       </div>
     </section>
     <footer className="footer"><span>DIARY OF THE RESCUED</span><span>two little lives, many ways home <b>♡</b></span></footer>
