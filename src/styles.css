@@ -393,6 +393,7 @@ body { min-height: 0; }
 .shelf-shell .start-link { padding-top: 13px; font-size: 11px; }
 .shelf-shell .card-number { top: 15px; left: 15px; padding: 8px 10px; font-size: 9px; }
 .shelf-shell .card-cat-stamp { width: 42px; height: 42px; bottom: 12px; right: 14px; font-size: 21px; }
+.card-trait-pill { position: absolute; left: 15px; bottom: 13px; padding: 7px 11px; border: 1px solid #fffaf0; border-radius: 999px; color: #563b61; background: #fffaf0ed; font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .shelf-note { display: flex; align-items: center; gap: 9px; color: #9b817a; font: italic 12px 'Playfair Display', Georgia, serif; }
 .shelf-note span { color: #bf7772; font: 19px Georgia, serif; }
 .shelf-shell .footer { min-height: 42px; height: 42px; }
@@ -491,7 +492,7 @@ body { min-height: 0; }
   .cover-shell .hero-lede { max-width: 34rem; font-size: 14px; line-height: 1.65; margin: 0 0 20px; }
   .primary-action { min-height: 46px; padding: 12px 15px; gap: 22px; font-size: 11px; }
   .cover-shell .hero-art-wrap { width: min(100% - 12px, 390px); align-self: center; margin: 0; padding: 0 6px 20px; }
-  .cover-shell .hero-art { width: 100%; height: auto; min-height: 0; aspect-ratio: 1.18; max-width: none; background-position: center 58%; border-width: 4px; box-shadow: 9px 10px 0 #f5e7df; }
+  .cover-shell .hero-art { width: 100%; height: auto; min-height: 0; aspect-ratio: 1.4; max-width: none; background-position: 61% 58%; border-width: 4px; box-shadow: 9px 10px 0 #f5e7df; }
   .cover-shell .art-caption { display: flex; right: -4px; bottom: 0; min-width: 0; padding: 9px 12px; font-size: 11px; }
   .cover-shell .sun-stamp { display: grid; left: -5px; top: -11px; width: 54px; height: 54px; font-size: 7px; }
   .cover-shell .doodle-heart { top: 20%; right: 2%; font-size: 26px; }
@@ -525,6 +526,7 @@ body { min-height: 0; }
   .shelf-shell .start-link { min-height: 38px; padding-top: 10px; font-size: 11px; }
   .shelf-shell .card-number { top: 11px; left: 11px; padding: 7px 9px; font-size: 8px; }
   .shelf-shell .card-cat-stamp { width: 34px; height: 34px; right: 10px; bottom: 9px; font-size: 18px; }
+  .shelf-shell .card-trait-pill { left: 11px; bottom: 10px; padding: 7px 10px; font-size: 8px; }
   .shelf-note { align-items: flex-start; font-size: 11px; line-height: 1.5; }
   .shelf-note span { flex: 0 0 auto; font-size: 17px; line-height: 1; }
   .shelf-shell .footer { min-height: 50px; }
@@ -582,4 +584,56 @@ body { min-height: 0; }
   .reader-brand { gap: 5px; font-size: 10px; }
   .reader-brand .brand-mark { width: 24px; height: 24px; }
   .entry-text { font-size: 15px; }
+}
+
+/* The phone shelf borrows the reference's centered, character-led composition. */
+@media (max-width: 650px) {
+  .cover-shell, .shelf-shell, .reader-shell {
+    color: #fff5f0;
+    background: radial-gradient(ellipse at 50% 18%, #503477 0%, #352052 49%, #27163f 100%);
+  }
+  .topbar, .reader-topbar { border-color: #624b7c; }
+  .brand, .reader-brand { color: #fff4ed; }
+  .brand i { color: #efb5d2; }
+  .brand-mark { color: #f0add0; border-color: #b883aa; }
+  .top-note { color: #d9c8e1; }
+  .quiet-button { color: #e1d1e8; }
+  .cover-shell .hero-copy { text-align: center; }
+  .cover-shell .hero .eyebrow { justify-content: center; color: #dfbad2; }
+  .cover-shell .hero h1 { color: #fff5e9; }
+  .cover-shell .hero h1 em { color: #f0a9c8; }
+  .cover-shell .hero-lede { margin-inline: auto; color: #dfd0e6; }
+  .cover-shell .hero .primary-action { margin-inline: auto; }
+  .cover-shell .hero-art-wrap { margin-top: 2px; }
+  .cover-shell .hero-art { border-color: #fcf5ea; box-shadow: 9px 10px 0 #201238; }
+  .cover-shell .art-caption { color: #624d66; box-shadow: 0 8px 22px #170e2a55; }
+  .cover-shell .sun-stamp { color: #51365b; background: #f6d79f; }
+  .footer, .reader-footer { border-color: #624b7c; color: #d4c2df; }
+
+  .shelf-shell .stories-section { border-color: #624b7c; }
+  .shelf-shell .section-heading { text-align: center; }
+  .shelf-shell .section-heading .eyebrow { justify-content: center; color: #e3bdd6; }
+  .shelf-shell .section-heading h1 { max-width: 13ch; margin-inline: auto; color: #fff4ed; }
+  .shelf-shell .section-heading > p { color: #d7c6e0; }
+  .shelf-shell .story-card { overflow: hidden; border-color: #f1e3d6; border-radius: 18px; background: #fffaf1; box-shadow: 0 15px 36px #130b2450; }
+  .shelf-shell .card-image { border-radius: 17px 17px 0 0; background: #eee5ef; }
+  .shelf-shell .card-image img { transition: transform .4s ease; }
+  .shelf-shell .card-body { color: #523d39; }
+  .shelf-shell .card-trait-pill { box-shadow: 0 3px 10px #3a255522; }
+  .shelf-shell .card-body p { color: #836c73; }
+  .shelf-shell .start-link { border-color: #e9d9d1; color: #5b4655; }
+  .shelf-note { color: #decde5; }
+  .shelf-note span { color: #f0abc7; }
+
+  .reader-caption { color: #dfccdf; }
+  .progress-label { color: #d7c2df; }
+  .progress-paws { color: #ab91b8; }
+  .progress-paws span { background: #382454; }
+  .progress-paws .current { background: #e09ab8; color: #2b183f; }
+  .entry-panel { padding: 18px 16px 16px; border: 1px solid #f0ded8; border-radius: 16px; background: #fffaf6; box-shadow: 0 15px 34px #150c2845; }
+  .entry-panel .entry-topline { color: #a6788f; }
+  .entry-panel h1 { color: #503a35; }
+  .entry-text { color: #806b65; }
+  .reader-lavender .entry-divider span { background: #fffaf6; }
+  .reader-controls { padding-top: 12px; border-top: 1px solid #ecddd6; }
 }
