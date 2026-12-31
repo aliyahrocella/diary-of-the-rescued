@@ -93,12 +93,11 @@ function Home({ onBegin, onGoCover }: {
         <p>Choose a diary to follow a rescued cat’s story, one gentle choice at a time.</p>
       </div>
       <div className="story-grid">
-        {stories.map((story, index) => <article className={`story-card card-${story.color}`} key={story.id}>
+        {stories.map((story, index) => <article className={`story-card card-${story.color} story-card-button`} key={story.id} role="button" tabIndex={0} aria-label={`Open ${story.title}, narrated by ${story.catName}`} onClick={() => onBegin(story)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); onBegin(story) } }}>
           <div className="card-image"><img src={story.image} alt={story.alt} /><span className="card-number">DIARY 0{index + 1}</span><span className="card-trait-pill" aria-label={`${story.catName}'s traits`}>{story.traits.join(' · ')}</span><span className="card-cat-stamp">♡</span></div>
           <div className="card-body">
             <div className="card-meta"><span className="tiny-paw">✿</span> narrated by {story.catName}</div>
             <h2>{story.title}</h2><p>{story.subtitle}</p>
-            <button className="start-link" onClick={() => onBegin(story)}>Open this diary <span aria-hidden="true">↗</span></button>
           </div>
         </article>)}
       </div>

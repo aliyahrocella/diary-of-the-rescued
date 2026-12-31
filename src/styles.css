@@ -976,6 +976,9 @@ html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidde
 .home-content .section-heading p { margin: 0; color: #d8c8e0; font-size: clamp(11px, 1.2vw, 14px); line-height: 1.5; }
 .home-content .story-grid { width: min(1040px, 100%); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); margin: 0 auto; }
 .home-content .story-card { grid-template-rows: clamp(175px, 27vh, 245px) auto; min-height: 0; }
+.home-content .story-card-button { cursor: pointer; text-align: left; transition: transform .2s ease, box-shadow .2s ease; }
+.home-content .story-card-button:hover { transform: translateY(-3px); box-shadow: 0 22px 48px #140a245a; }
+.home-content .story-card-button:focus-visible { outline: 3px solid var(--pink-soft); outline-offset: 4px; }
 .home-content .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 4px 12px 0; object-fit: contain; object-position: center bottom; }
 .home-content .card-body { padding: 13px clamp(14px, 2vw, 23px) 12px; }
 .home-content .card-body h2 { margin: 5px 0 2px; color: #49374b; font: 500 clamp(21px, 2.2vw, 28px)/1.1 'Playfair Display', Georgia, serif; }
