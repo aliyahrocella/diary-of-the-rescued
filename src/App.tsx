@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { stories, type Story } from './data/stories'
 
-type Page = 'cover' | 'shelf' | 'story'
+type Page = 'cover' | 'story'
 
 function App() {
   const [page, setPage] = useState<Page>('cover')
@@ -19,7 +19,7 @@ function App() {
     window.setTimeout(() => {
       update?.()
       setPage(nextPage)
-      window.scrollTo(0, 0)
+      document.querySelector('.screen-transition')?.scrollTo({ top: 0, left: 0 })
       setTransitioning(false)
       busy.current = false
     }, 160)
@@ -50,7 +50,7 @@ function App() {
   }
 
   function goShelf() {
-    navigate('shelf', () => {
+    navigate('cover', () => {
       setActiveStory(null)
       setNodeId('')
       setHistory([])
@@ -69,7 +69,7 @@ function App() {
   return <div className={`screen-transition ${transitionClass}`}>
     {page === 'story' && activeStory && node
       ? <StoryView story={activeStory} node={node} historyLength={history.length} onChoose={choose} onBack={goBack} onRestart={() => begin(activeStory)} onShelf={goShelf} onCover={goCover} />
-      : <Home page={page === 'story' ? 'cover' : page} onBegin={begin} onGoCover={goCover} onGoShelf={() => navigate('shelf')} />}
+      : <Home onBegin={begin} onGoCover={goCover} />}
   </div>
 }
 
@@ -77,43 +77,20 @@ function Brand() {
   return <span className="brand"><span className="brand-mark">♡</span><span>little lives, <i>big stories</i></span></span>
 }
 
-function Home({ page, onBegin, onGoCover, onGoShelf }: {
-  page: 'cover' | 'shelf'
+function Home({ onBegin, onGoCover }: {
   onBegin: (story: Story) => void
   onGoCover: () => void
-  onGoShelf: () => void
 }) {
-  if (page === 'cover') return <main className="site-shell cover-shell">
+  return <main className="site-shell home-shell">
     <header className="topbar">
-      <a className="brand-link" href="#cover" aria-label="Diary of the Rescued cover"><Brand /></a>
+      <button className="brand-link" onClick={onGoCover} aria-label="Diary of the Rescued cover"><Brand /></button>
       <span className="top-note"><span className="sparkle">✳</span> an interactive storybook</span>
     </header>
-    <section className="hero" id="cover">
-      <div className="hero-copy">
-        <div className="eyebrow"><span className="eyebrow-line" /> TWO CATS · SIX POSSIBLE ENDINGS</div>
-        <h1>Every little life<br />has a <em>story.</em></h1>
-        <p className="hero-lede">Step into the paws of two rescued cats. Read their days, make a few gentle choices, and discover where each path leads.</p>
-        <button className="primary-action" onClick={onGoShelf}>Choose a diary <span aria-hidden="true">↗</span></button>
-        <span className="hero-doodle doodle-heart">♡</span>
-        <span className="hero-doodle doodle-star">✳</span>
-      </div>
-      <div className="hero-art-wrap">
-        <div className="hero-character-stage" role="group" aria-label="Mimi and Chippy, the two cats whose diaries you can read"><img className="hero-cat hero-cat-mimi" src={stories[0].image} alt="" /><img className="hero-cat hero-cat-chippy" src={stories[1].image} alt="" /></div>
-        <div className="art-caption"><span className="caption-heart">♡</span><span>a safe place can start<br />with one small kindness</span></div>
-      </div>
-    </section>
-    <footer className="footer"><span>DIARY OF THE RESCUED</span><span>two little lives, many ways home <b>♡</b></span></footer>
-  </main>
-
-  return <main className="site-shell shelf-shell">
-    <header className="topbar">
-      <button className="brand-link" onClick={onGoCover} aria-label="Back to cover"><Brand /></button>
-      <button className="quiet-button" onClick={onGoCover}>← Back to cover</button>
-    </header>
-    <section className="stories-section" id="stories">
+    <section className="home-content" id="cover">
       <div className="section-heading">
-        <div><div className="eyebrow"><span className="eyebrow-line" /> PICK A DIARY</div><h1>Whose story will you step into?</h1></div>
-        <p>Every choice opens a new page.<br />Take your time, little by little.</p>
+        <div className="eyebrow"><span className="eyebrow-line" /> TWO CATS · SIX POSSIBLE ENDINGS</div>
+        <h1>Every little life has a <em>story.</em></h1>
+        <p>Choose a diary to follow a rescued cat’s story, one gentle choice at a time.</p>
       </div>
       <div className="story-grid">
         {stories.map((story, index) => <article className={`story-card card-${story.color}`} key={story.id}>
@@ -125,9 +102,8 @@ function Home({ page, onBegin, onGoCover, onGoShelf }: {
           </div>
         </article>)}
       </div>
-      <div className="shelf-note"><span>♡</span> Fictional diaries inspired by real patterns of rescue and community care.</div>
     </section>
-    <footer className="footer"><span>DIARY OF THE RESCUED</span><span>choose the path that feels right <b>♡</b></span></footer>
+    <footer className="footer"><span>DIARY OF THE RESCUED</span><span>two little lives, many ways home <b>♡</b></span></footer>
   </main>
 }
 

@@ -945,3 +945,80 @@ body { min-width: 320px; min-height: 100dvh; background: var(--plum-950); }
   .hero-character-stage { height: min(34vh, 280px); min-height: 220px; }
   .shelf-shell .story-card { grid-template-rows: 250px auto; }
 }
+
+/* Single-screen landing page and stable, scrollbar-free screen transitions. */
+html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidden; }
+.screen-transition {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.screen-transition::-webkit-scrollbar { display: none; }
+.site-shell, .reader-shell { width: 100%; height: 100dvh; min-height: 100dvh; overflow: hidden; }
+.home-shell { display: flex; flex-direction: column; padding-bottom: 0; }
+.home-shell .topbar { flex: 0 0 58px; }
+.home-content {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.4vh, 24px);
+  padding: 12px 0;
+}
+.home-content .section-heading { display: block; min-height: 0; margin: 0; text-align: center; }
+.home-content .section-heading .eyebrow { justify-content: center; color: #e3bdd6; }
+.home-content .section-heading h1 { margin: 10px 0 5px; color: #fff4ed; font-size: clamp(38px, 5vw, 62px); line-height: 1.04; }
+.home-content .section-heading h1 em { color: var(--pink-soft); }
+.home-content .section-heading p { margin: 0; color: #d8c8e0; font-size: clamp(11px, 1.2vw, 14px); line-height: 1.5; }
+.home-content .story-grid { width: min(1040px, 100%); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); margin: 0 auto; }
+.home-content .story-card { grid-template-rows: clamp(175px, 27vh, 245px) auto; min-height: 0; }
+.home-content .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 4px 12px 0; object-fit: contain; object-position: center bottom; }
+.home-content .card-body { padding: 13px clamp(14px, 2vw, 23px) 12px; }
+.home-content .card-body h2 { margin: 5px 0 2px; color: #49374b; font: 500 clamp(21px, 2.2vw, 28px)/1.1 'Playfair Display', Georgia, serif; }
+.home-content .card-body p { margin: 0 0 8px; font-size: 11px; }
+.home-content .start-link { min-height: 28px; padding-top: 7px; }
+.home-shell .footer { min-height: 42px; }
+.reader-shell { height: auto; min-height: 100dvh; overflow: visible; }
+
+@media (max-width: 760px) {
+  .site-shell, .reader-shell { padding: 10px 14px 0; }
+  .home-shell .topbar { flex-basis: 48px; height: 48px; min-height: 48px; padding-inline: 11px; }
+  .home-content { gap: 15px; padding: 10px 0 12px; }
+  .home-content .section-heading h1 { max-width: 15ch; margin: 8px auto 5px; font-size: clamp(34px, 9.8vw, 42px); }
+  .home-content .section-heading p { max-width: 32ch; margin-inline: auto; font-size: 11px; }
+  .home-content .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .home-content .story-card { grid-template-rows: clamp(130px, 20vh, 165px) auto; border-radius: 14px; }
+  .home-content .card-image { border-radius: 13px 13px 0 0; }
+  .home-content .card-image img { padding-inline: 2px; }
+  .home-content .card-number { top: 8px; left: 8px; padding: 5px 7px; font-size: 6px; }
+  .home-content .card-trait-pill { left: 7px; bottom: 7px; max-width: calc(100% - 14px); padding: 5px 7px; font-size: 6px; }
+  .home-content .card-cat-stamp { display: none; }
+  .home-content .card-body { padding: 10px 9px 9px; }
+  .home-content .card-meta { font-size: 6px; letter-spacing: .06em; }
+  .home-content .card-body h2 { min-height: 2.2em; margin: 5px 0 2px; font-size: clamp(17px, 5vw, 21px); line-height: 1.1; }
+  .home-content .card-body p { display: none; }
+  .home-content .start-link { min-height: 26px; padding-top: 6px; font-size: 8px; }
+  .home-shell .footer { min-height: 38px; gap: 6px; padding: 7px 0; font-size: 6px; }
+  .reader-shell { height: auto; min-height: 100dvh; padding-bottom: 0; }
+  .reader-topbar { height: 48px; min-height: 48px; }
+}
+
+@media (max-width: 350px) {
+  .home-content .story-grid { gap: 7px; }
+  .home-content .story-card { grid-template-rows: 120px auto; }
+  .home-content .card-body { padding-inline: 7px; }
+  .home-content .card-meta { font-size: 5px; }
+  .home-content .card-body h2 { font-size: 16px; }
+}
+
+@media (max-height: 700px) {
+  .home-content { gap: 10px; padding-block: 7px; }
+  .home-content .story-card { grid-template-rows: clamp(140px, 23vh, 200px) auto; }
+  .home-content .section-heading h1 { margin-block: 6px 3px; font-size: clamp(34px, 4vw, 48px); }
+  .home-content .card-body { padding-block: 10px 8px; }
+  .home-content .card-body p { display: none; }
+}
