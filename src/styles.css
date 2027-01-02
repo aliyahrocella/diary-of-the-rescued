@@ -983,7 +983,7 @@ html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidde
 .home-content .story-card-button { cursor: pointer; text-align: left; transition: transform .2s ease, box-shadow .2s ease; }
 .home-content .story-card-button:hover { transform: translateY(-3px); box-shadow: 0 22px 48px #140a245a; }
 .home-content .story-card-button:focus-visible { outline: 3px solid var(--pink-soft); outline-offset: 4px; }
-.home-content .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 4px 12px 0; object-fit: contain; object-position: center bottom; }
+.home-content .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 0; object-fit: cover; object-position: center 55%; filter: none; }
 .home-content .card-body { padding: 13px clamp(14px, 2vw, 23px) 12px; }
 .home-content .card-body h2 { margin: 5px 0 2px; color: #49374b; font: 500 clamp(21px, 2.2vw, 28px)/1.1 'Playfair Display', Georgia, serif; }
 .home-content .card-body p { margin: 0 0 8px; font-size: 11px; }
@@ -1077,11 +1077,10 @@ html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidde
   height: 100%;
   min-height: 0;
   overflow: hidden;
-  border: 1px solid #efe3dc;
-  border-right: 0;
+  border: 0;
   border-radius: 13px 3px 3px 8px;
   background: #eee5ef;
-  box-shadow: inset -12px 0 17px #674c6a12, inset 0 2px #fff8ed;
+  box-shadow: none;
 }
 .home-content .card-peach .card-image { background: #efe3d9; }
 .home-content .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 8px 8px 0; object-fit: contain; object-position: center bottom; }
@@ -1190,3 +1189,29 @@ html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidde
 @media (prefers-reduced-motion: reduce) {
   .screen-in, .screen-out, .home-content .story-card-button { animation: none; transition: none; }
 }
+
+/* Readability pass: keep compact labels legible on every screen. */
+.home-shell .card-lavender .card-image img,
+.home-shell .card-peach .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 0; object-fit: cover; object-position: center top; filter: none; }
+.home-shell .top-note,
+.home-shell .section-heading .eyebrow,
+.home-shell .card-number,
+.home-shell .card-meta,
+.home-shell .card-trait-pill,
+.home-shell .start-link,
+.home-shell .footer { font-size: 10px; }
+.reader-shell .quiet-button,
+.reader-shell .progress-label,
+.reader-shell .reader-footer,
+.book-page-number,
+.book-page-footer .back-button,
+.book-page-footer .restart-button { font-size: 10px; }
+.reader-shell .reader-caption { font-size: 16px; }
+.book-story-page .entry-topline,
+.book-story-page .audio-slot strong,
+.book-story-page .audio-slot small,
+.book-story-page .choice-prompt,
+.book-story-page .choice-index,
+.book-story-page .ending-note small { font-size: 10px; }
+.book-story-page .choice-button,
+.book-story-page .continue-button { font-size: 12px; }
