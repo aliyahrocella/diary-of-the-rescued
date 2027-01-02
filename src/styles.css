@@ -1192,7 +1192,7 @@ html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidde
 
 /* Readability pass: keep compact labels legible on every screen. */
 .home-shell .card-lavender .card-image img,
-.home-shell .card-peach .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 0; object-fit: cover; object-position: center top; filter: none; }
+.home-shell .card-peach .card-image img { width: 100%; max-width: 100%; height: 100%; padding: 0; object-fit: contain; object-position: center center; filter: none; }
 .home-shell .top-note,
 .home-shell .section-heading .eyebrow,
 .home-shell .card-number,
@@ -1215,3 +1215,12 @@ html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidde
 .book-story-page .ending-note small { font-size: 10px; }
 .book-story-page .choice-button,
 .book-story-page .continue-button { font-size: 12px; }
+.reader-shell .reader-art-frame { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 0; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.reader-shell .reader-art-frame img { display: block; width: min(100%, 270px); max-width: 100%; height: auto; padding: 0; object-fit: contain; object-position: center; }
+@media (max-width: 760px) {
+  .reader-shell .reader-aside { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+  .reader-shell .reader-art-frame { flex: 0 0 auto; width: 100%; max-width: 100%; height: clamp(300px, 82vw, 320px); aspect-ratio: auto; }
+  .reader-shell .reader-art-frame img { width: min(70vw, 230px); }
+  .reader-shell .reader-caption { align-self: flex-start; }
+  .reader-shell .progress-wrap { width: 100%; }
+}
