@@ -113,7 +113,9 @@ BookPage.displayName = 'BookPage'
 function BookIllustrationPage({ node, pageNumber }: { node: Story['nodes'][string]; pageNumber: number }) {
   return <BookPage className="book-keepsake-page">
     <div className="book-paper book-keepsake">
-      <img src={node.illustration} alt={node.illustrationAlt} />
+      <div className="book-art-mat">
+        <img src={node.illustration} alt={node.illustrationAlt} />
+      </div>
       <div className="book-page-number">{String(pageNumber).padStart(2, '0')}</div>
     </div>
   </BookPage>
