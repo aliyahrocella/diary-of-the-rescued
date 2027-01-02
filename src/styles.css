@@ -1137,11 +1137,9 @@ html, body, #root { width: 100%; height: 100%; min-height: 100%; overflow: hidde
   scrollbar-width: none;
 }
 .book-paper::-webkit-scrollbar { display: none; }
-.book-keepsake-page .book-paper { align-items: center; justify-content: center; text-align: center; background: linear-gradient(90deg,#f9f0e5,#fff8ed 82%,#eee0d3); }
-.book-keepsake-heading { color: #a77891; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.book-keepsake img { display: block; width: 86%; height: 70%; margin: 7px auto 0; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 7px 8px #3923421e); }
-.reader-peach .book-keepsake img { width: 100%; height: 74%; object-fit: cover; object-position: 64% center; }
-.book-keepsake-name { margin-top: 5px; color: #60495f; font: italic 13px 'Playfair Display', Georgia, serif; }
+.book-keepsake-page .book-paper { padding: 0; background: #fff8ed; }
+.book-keepsake img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.reader-peach .book-keepsake img { object-position: center; }
 .book-page-number { position: absolute; right: 15px; bottom: 10px; color: #a8878f; font-size: 8px; letter-spacing: .1em; }
 .book-story-page .book-paper { box-shadow: inset -8px 0 13px #684d800b; }
 .book-story-page .entry-topline { flex: 0 0 auto; font-size: 8px; }

@@ -110,12 +110,10 @@ const BookPage = forwardRef<HTMLDivElement, { children: ReactNode; className?: s
 )
 BookPage.displayName = 'BookPage'
 
-function BookKeepsakePage({ story, pageNumber }: { story: Story; pageNumber: number }) {
+function BookIllustrationPage({ node, pageNumber }: { node: Story['nodes'][string]; pageNumber: number }) {
   return <BookPage className="book-keepsake-page">
     <div className="book-paper book-keepsake">
-      <div className="book-keepsake-heading">{story.title}</div>
-      <img src={story.image} alt="" />
-      <div className="book-keepsake-name">{story.catName}’s diary</div>
+      <img src={node.illustration} alt={node.illustrationAlt} />
       <div className="book-page-number">{String(pageNumber).padStart(2, '0')}</div>
     </div>
   </BookPage>
@@ -160,8 +158,8 @@ function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBac
   onShelf: () => void
   onCover: () => void
 }) {
-  const pathProgress = node.ending ? 5 : Math.min(historyLength + 1, 5)
-  const fillPercent = ((pathProgress - 1) / 4) * 100
+  const pathProgress = node.ending ? 7 : Math.min(historyLength + 1, 7)
+  const fillPercent = ((pathProgress - 1) / 6) * 100
   const pageIds = useMemo(() => Object.keys(story.nodes), [story])
   const pageForNode = useMemo(() => new Map(pageIds.map((id, index) => [id, index * 2 + 1])), [pageIds])
   const bookHostRef = useRef<HTMLDivElement | null>(null)
@@ -237,8 +235,8 @@ function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBac
   }, [turnTo])
 
   const bookPages = useMemo(() => pageIds.flatMap((id, index) => [
-    <BookKeepsakePage key={`keepsake-${id}`} story={story} pageNumber={index * 2 + 1} />,
-    <BookStoryPage key={id} story={story} node={story.nodes[id]} pageNumber={index * 2 + 2} onTurn={turnTo} onShelf={shelf} onPrevious={turnBack} onRestart={() => turnTo(story.start, 'restart')} />,
+    <BookIllustrationPage key={`illustration-${id}`} node={story.nodes[id]} pageNumber={index * 2 + 1} />,
+    <BookStoryPage key={id} story={story} node={story.nodes[id]} pageNumber={index * 2 + 2} onTurn={turnTo} onShelf={shelf} onPrevious={index > 0 ? turnBack : undefined} onRestart={() => turnTo(story.start, 'restart')} />,
   ]), [pageIds, story, turnTo, shelf, turnBack])
 
   return <main className={`reader-shell reader-${story.color}`}>
@@ -250,7 +248,7 @@ function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBac
       <aside className="reader-aside">
         <div className="reader-art-frame"><img src={story.image} alt={story.alt} /></div>
         <div className="reader-caption"><span className="caption-dot" /> {story.catName}’s diary</div>
-        <div className="progress-wrap"><div className="progress-label"><span>YOUR LITTLE JOURNEY</span><span>{String(pathProgress).padStart(2, '0')} / 05</span></div><div className="progress-track"><span style={{ width: `${fillPercent}%` }} /></div><div className="progress-paws">{[1, 2, 3, 4, 5].map((step) => <span className={`${step <= pathProgress ? 'complete' : ''} ${step === pathProgress ? 'current' : ''}`} key={step}>{step === 5 ? '♡' : '✿'}</span>)}</div></div>
+        <div className="progress-wrap"><div className="progress-label"><span>YOUR LITTLE JOURNEY</span><span>{String(pathProgress).padStart(2, '0')} / 07</span></div><div className="progress-track"><span style={{ width: `${fillPercent}%` }} /></div><div className="progress-paws">{[1, 2, 3, 4, 5, 6, 7].map((step) => <span className={`${step <= pathProgress ? 'complete' : ''} ${step === pathProgress ? 'current' : ''}`} key={step}>{step === 7 ? '♡' : '✿'}</span>)}</div></div>
         <div className="aside-quote">“A little patience<br />can change everything.”</div>
       </aside>
       <div className="physical-book-wrap" aria-label={`${story.catName}’s interactive diary`}>
