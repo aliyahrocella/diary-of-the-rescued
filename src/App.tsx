@@ -222,7 +222,7 @@ function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBac
   ]), [pageIds, story, turnTo, turnBack])
 
   return <main className={`reader-shell reader-${story.color}`}>
-    <button className="reader-home-chevron" onClick={onCover} aria-label="Return to home">‹</button>
+    <button className="reader-home-chevron" onClick={onCover} aria-label="Return to home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg></button>
     <div className="reader-layout">
       <aside className="reader-aside">
         <div className="reader-art-frame"><img src={story.image} alt={story.alt} /></div>
