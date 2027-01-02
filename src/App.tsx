@@ -48,14 +48,6 @@ function App() {
     setNodeId(previous)
   }
 
-  function goShelf() {
-    navigate('cover', () => {
-      setActiveStory(null)
-      setNodeId('')
-      setHistory([])
-    })
-  }
-
   function goCover() {
     navigate('cover', () => {
       setActiveStory(null)
@@ -67,24 +59,15 @@ function App() {
   const screenAnimation = transitionClass.startsWith('screen-') ? transitionClass : ''
   return <div className={`screen-transition ${screenAnimation}`}>
     {page === 'story' && activeStory && node
-      ? <StoryView story={activeStory} node={node} historyLength={history.length} previousNodeId={history.at(-1)} onChoose={choose} onBack={goBack} onRestart={() => { setNodeId(activeStory.start); setHistory([]) }} onShelf={goShelf} onCover={goCover} />
-      : <Home onBegin={begin} onGoCover={goCover} />}
+      ? <StoryView story={activeStory} node={node} historyLength={history.length} previousNodeId={history.at(-1)} onChoose={choose} onBack={goBack} onRestart={() => { setNodeId(activeStory.start); setHistory([]) }} onCover={goCover} />
+      : <Home onBegin={begin} />}
   </div>
 }
 
-function Brand() {
-  return <span className="brand"><span className="brand-mark">♡</span><span>little lives, <i>big stories</i></span></span>
-}
-
-function Home({ onBegin, onGoCover }: {
+function Home({ onBegin }: {
   onBegin: (story: Story) => void
-  onGoCover: () => void
 }) {
   return <main className="site-shell home-shell">
-    <header className="topbar">
-      <button className="brand-link" onClick={onGoCover} aria-label="Diary of the Rescued cover"><Brand /></button>
-      <span className="top-note"><span className="sparkle">✳</span> an interactive storybook</span>
-    </header>
     <section className="home-content" id="cover">
       <div className="section-heading">
         <div className="eyebrow"><span className="eyebrow-line" /> TWO CATS · SIX POSSIBLE ENDINGS</div>
@@ -121,12 +104,11 @@ function BookIllustrationPage({ node, pageNumber }: { node: Story['nodes'][strin
   </BookPage>
 }
 
-function BookStoryPage({ story, node, pageNumber, onTurn, onShelf, onPrevious, onRestart }: {
+function BookStoryPage({ story, node, pageNumber, onTurn, onPrevious, onRestart }: {
   story: Story
   node: Story['nodes'][string]
   pageNumber: number
   onTurn: (next: string) => void
-  onShelf: () => void
   onPrevious?: () => void
   onRestart: () => void
 }) {
@@ -141,7 +123,7 @@ function BookStoryPage({ story, node, pageNumber, onTurn, onShelf, onPrevious, o
       {node.choices && <div className="choices"><div className="choice-prompt">WHAT DOES {story.catName.toUpperCase()} DO?</div>{node.choices.map((choice, index) => <button className="choice-button" key={choice.label} onClick={() => onTurn(choice.next)}><span className="choice-index">0{index + 1}</span><span>{choice.label}</span><span className="choice-arrow">↗</span></button>)}</div>}
       {node.ending && <div className="ending-note"><span className="ending-heart">♡</span><div><strong>{node.endingLabel}</strong><small>This is one of three possible endings.</small></div></div>}
       <div className="book-page-footer">
-        {onPrevious ? <button className="back-button" onClick={onPrevious}>← Previous page</button> : <button className="back-button" onClick={onShelf}>← Story shelf</button>}
+        {onPrevious && <button className="back-button" onClick={onPrevious}>← Previous page</button>}
         {node.ending && <button className="restart-button" onClick={onRestart}>Read this diary again ↻</button>}
         <span className="book-page-number">{String(pageNumber).padStart(2, '0')}</span>
       </div>
@@ -149,7 +131,7 @@ function BookStoryPage({ story, node, pageNumber, onTurn, onShelf, onPrevious, o
   </BookPage>
 }
 
-function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBack, onRestart, onShelf, onCover }: {
+function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBack, onRestart, onCover }: {
   story: Story
   node: Story['nodes'][string]
   historyLength: number
@@ -157,7 +139,6 @@ function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBac
   onChoose: (next: string) => void
   onBack: () => void
   onRestart: () => void
-  onShelf: () => void
   onCover: () => void
 }) {
   const pathProgress = node.ending ? 7 : Math.min(historyLength + 1, 7)
@@ -168,11 +149,10 @@ function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBac
   const pageFlipRef = useRef<InstanceType<PageFlipClass> | null>(null)
   const pendingTurn = useRef<{ nodeId: string; action: 'choose' | 'back' | 'restart' } | null>(null)
   const portraitMode = typeof window !== 'undefined' && window.innerWidth <= 760
-  const callbacks = useRef({ onChoose, onBack, onRestart, onShelf })
-  callbacks.current = { onChoose, onBack, onRestart, onShelf }
+  const callbacks = useRef({ onChoose, onBack, onRestart })
+  callbacks.current = { onChoose, onBack, onRestart }
   const previousNode = useRef(previousNodeId)
   previousNode.current = previousNodeId
-  const shelf = useCallback(() => callbacks.current.onShelf(), [])
 
   useEffect(() => {
     const host = bookHostRef.current
@@ -238,14 +218,11 @@ function StoryView({ story, node, historyLength, previousNodeId, onChoose, onBac
 
   const bookPages = useMemo(() => pageIds.flatMap((id, index) => [
     <BookIllustrationPage key={`illustration-${id}`} node={story.nodes[id]} pageNumber={index * 2 + 1} />,
-    <BookStoryPage key={id} story={story} node={story.nodes[id]} pageNumber={index * 2 + 2} onTurn={turnTo} onShelf={shelf} onPrevious={index > 0 ? turnBack : undefined} onRestart={() => turnTo(story.start, 'restart')} />,
-  ]), [pageIds, story, turnTo, shelf, turnBack])
+    <BookStoryPage key={id} story={story} node={story.nodes[id]} pageNumber={index * 2 + 2} onTurn={turnTo} onPrevious={index > 0 ? turnBack : undefined} onRestart={() => turnTo(story.start, 'restart')} />,
+  ]), [pageIds, story, turnTo, turnBack])
 
   return <main className={`reader-shell reader-${story.color}`}>
-    <header className="reader-topbar">
-      <button className="reader-brand" onClick={onCover} aria-label="Back to cover"><Brand /></button>
-      <button className="quiet-button" onClick={onShelf}>All diaries <span>↗</span></button>
-    </header>
+    <button className="reader-home-chevron" onClick={onCover} aria-label="Return to home">‹</button>
     <div className="reader-layout">
       <aside className="reader-aside">
         <div className="reader-art-frame"><img src={story.image} alt={story.alt} /></div>
